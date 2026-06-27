@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="eval-page">
+    <!-- 评分 -->
+    <view class="eval-section">
+      <text class="eval-label">评分</text>
+      <view class="star-row">
+        <text
+          wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+          class="star {{item <= rating ? 'active' : ''}}"
+          bindtap="onRatingTap"
+          data-rating="{{item}}"
+        >{{item <= rating ? '⭐' : '☆'}}</text>
+      </view>
+    </view>
+
+    <!-- 评价内容 -->
+    <view class="eval-section">
+      <text class="eval-label">评价内容</text>
+      <textarea
+        placeholder="分享您的购买体验（工艺、品质、服务等）"
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="500"
+        class="eval-textarea"
+      />
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="eval-section">
+      <text class="eval-label">晒图（选填，最多9张）</text>
+      <view class="image-grid">
+        <view wx:for="{{images}}" wx:key="*this" class="image-item">
+          <image src="{{item}}" mode="aspectFill" />
+          <view class="remove-btn" bindtap="onRemoveImage" data-index="{{index}}">×</view>
+        </view>
+        <view wx:if="{{images.length < 9}}" class="image-item add-btn" bindtap="onChooseImage">
+          <text>+</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交 -->
+    <button
+      class="btn-submit"
+      bindtap="onSubmit"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+    >
+      {{submitting ? '提交中...' : '提交评价'}}
+    </button>
+  </view>
+</view>

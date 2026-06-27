@@ -1,0 +1,68 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="loading-container">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{items.length === 0}}" class="empty-container">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车空空如也</text>
+    <navigator url="/pages/index/index" class="empty-hint">去首页逛逛</navigator>
+  </view>
+
+  <view wx:else class="cart-page">
+    <!-- 全选栏 -->
+    <view class="cart-toolbar">
+      <view class="select-all" bindtap="onSelectAll">
+        <text class="checkbox-icon">{{allSelected ? '☑' : '☐'}}</text>
+        <text>全选</text>
+      </view>
+      <text class="batch-remove" bindtap="onRemoveSelected" wx:if="{{selectedCount > 0}}">🗑 删除选中</text>
+    </view>
+
+    <!-- 按商家分组 -->
+    <view wx:for="{{groups}}" wx:key="merchantName" class="merchant-group">
+      <view class="merchant-header">
+        <text class="merchant-icon">🏪</text>
+        <text class="merchant-name">{{item.merchantName}}</text>
+      </view>
+
+      <view wx:for="{{item.items}}" wx:key="id" wx:for-item="ci" class="cart-item {{ci.invalid ? 'invalid' : ''}}">
+        <view class="cart-checkbox" bindtap="onToggleSelect" data-id="{{ci.id}}">
+          <text class="checkbox-icon {{ci.invalid ? 'disabled' : ''}}">{{ci.selected === 1 ? '☑' : '☐'}}</text>
+        </view>
+
+        <navigator url="/pages/detail/detail?id={{ci.product_id}}" class="cart-img">
+          <image src="{{ci.product_image || ci.sku_image || 'https://picsum.photos/seed/placeholder/200/150'}}" mode="aspectFill" />
+        </navigator>
+
+        <view class="cart-info">
+          <view class="cart-name">{{ci.product_name}}</view>
+          <view class="cart-sku">{{ci.sku_name}}</view>
+          <view wx:if="{{ci.invalid}}" class="invalid-badge">{{ci.invalid_reason}}</view>
+          <view class="cart-price-row">
+            <text class="cart-price">¥{{ci.sku_price}}</text>
+            <text class="cart-subtotal">小计 ¥{{ci.sku_price * ci.quantity}}</text>
+            <view class="cart-qty">
+              <text class="qty-btn" bindtap="onQuantityChange" data-id="{{ci.id}}" data-delta="-1">−</text>
+              <text class="qty-num">{{ci.quantity}}</text>
+              <text class="qty-btn" bindtap="onQuantityChange" data-id="{{ci.id}}" data-delta="1">+</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="cart-remove" bindtap="onRemove" data-id="{{ci.id}}">🗑</view>
+      </view>
+    </view>
+
+    <!-- 底部结算栏 -->
+    <view class="cart-footer">
+      <view class="cart-summary">
+        <text>已选 {{selectedCount}} 件</text>
+        <text class="cart-total">合计：<text class="price">¥{{totalPrice}}</text></text>
+      </view>
+      <button class="btn-checkout" bindtap="onCheckout" disabled="{{selectedCount === 0}}">
+        去结算
+      </button>
+    </view>
+  </view>
+</view>

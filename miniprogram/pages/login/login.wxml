@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="login-page">
+    <!-- Logo -->
+    <view class="login-header">
+      <text class="login-logo">👘</text>
+      <text class="login-title">衣·非遗商品</text>
+      <text class="login-desc">匠心传承，衣脉相承</text>
+    </view>
+
+    <!-- 表单 -->
+    <view class="login-form">
+      <input
+        class="login-input"
+        placeholder="手机号"
+        type="number"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+      <input
+        class="login-input"
+        placeholder="密码"
+        type="password"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+      <input
+        wx:if="{{mode === 'register'}}"
+        class="login-input"
+        placeholder="昵称（选填）"
+        value="{{nickname}}"
+        bindinput="onNicknameInput"
+      />
+
+      <button
+        class="btn-login"
+        bindtap="onSubmit"
+        loading="{{loading}}"
+        disabled="{{loading}}"
+      >
+        {{mode === 'login' ? '登录' : '注册'}}
+      </button>
+
+      <view class="switch-row">
+        <text bindtap="switchMode">
+          {{mode === 'login' ? '没有账号？去注册' : '已有账号？去登录'}}
+        </text>
+      </view>
+    </view>
+
+    <!-- 微信一键登录 -->
+    <view class="wx-login-section">
+      <view class="divider"><text class="divider-text">或</text></view>
+      <button class="btn-wx-login" bindtap="onWxLogin" loading="{{loading}}">
+        💬 微信一键登录
+      </button>
+    </view>
+  </view>
+</view>

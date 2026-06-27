@@ -1,0 +1,38 @@
+.result-count {
+  display: block;
+  color: #8C8C8C;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.fav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fav-card {
+  display: flex;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.fav-img {
+  width: 120px;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.fav-body {
+  flex: 1;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.fav-title {
+  font-size: 15px;
+  font-weight: 600;
+}

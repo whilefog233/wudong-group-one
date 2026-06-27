@@ -1,0 +1,124 @@
+<!-- 商品详情 -->
+<view wx:if="{{loading}}" class="loading-container">
+  <text class="loading-text">加载中...</text>
+</view>
+
+<view wx:elif="{{!product}}" class="empty-container">
+  <text class="empty-icon">🔍</text>
+  <text class="empty-text">商品不存在或已下架</text>
+</view>
+
+<view wx:else class="container">
+  <!-- 主图 -->
+  <view class="main-image-wrap">
+    <image src="{{product.main_image}}" mode="aspectFill" class="main-image" />
+    <view wx:if="{{product.sold_out}}" class="badge-soldout">售罄</view>
+    <view wx:if="{{product.status === 0}}" class="badge-offline">已下架</view>
+  </view>
+
+  <!-- 基本信息 -->
+  <view class="info-section">
+    <text class="cat-tag">{{categoriesMap[product.category_id] || '非遗商品'}}</text>
+    <text class="product-name">{{product.name}}</text>
+    <text class="product-subtitle" wx:if="{{product.subtitle}}">{{product.subtitle}}</text>
+    <view class="price-row">
+      <text class="product-price" wx:if="{{selectedSku}}">¥{{selectedSku.price}}</text>
+      <text class="market-price" wx:if="{{product.market_price && product.market_price > 0}}">¥{{product.market_price}}</text>
+    </view>
+    <text class="sales-info" wx:if="{{product.sales && product.sales > 0}}">已售 {{product.sales}} 件</text>
+    <text class="soldout-tip" wx:if="{{product.sold_out}}">⚠️ 该商品所有规格已售罄</text>
+  </view>
+
+  <!-- SKU选择 -->
+  <view class="sku-section" wx:if="{{product.skus.length > 0}}">
+    <text class="section-title">选择规格</text>
+    <view class="sku-list">
+      <view
+        wx:for="{{product.skus}}"
+        wx:key="id"
+        class="sku-item {{selectedSku && selectedSku.id === item.id ? 'selected' : ''}} {{item.stock === 0 ? 'disabled' : ''}}"
+        bindtap="onSelectSku"
+        data-id="{{item.id}}"
+      >
+        <text class="sku-name">{{item.sku_name}}</text>
+        <text class="sku-price">¥{{item.price}}</text>
+        <text class="sku-stock">{{item.stock === 0 ? '售罄' : '库存 ' + item.stock}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button
+      class="btn-fav {{favorited ? 'favorited' : ''}}"
+      bindtap="onToggleFavorite"
+      disabled="{{favLoading}}"
+    >{{favorited ? '❤️ 已收藏' : '🤍 收藏'}}</button>
+    <button
+      class="btn-cart"
+      bindtap="onAddToCart"
+      disabled="{{product.sold_out || cartLoading}}"
+    >🛒 加购</button>
+    <button
+      class="btn-order"
+      bindtap="onBuyNow"
+      disabled="{{product.sold_out || cartLoading}}"
+    >{{product.sold_out ? '已售罄' : '⚡ 立即购买'}}</button>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="desc-section" wx:if="{{product.description}}">
+    <text class="section-title">📝 商品描述</text>
+    <text class="desc-text">{{product.description}}</text>
+  </view>
+
+  <!-- 工艺介绍 -->
+  <view class="desc-section" wx:if="{{product.craft_intro}}">
+    <text class="section-title">🛠️ 工艺介绍</text>
+    <text class="desc-text">{{product.craft_intro}}</text>
+  </view>
+
+  <!-- 传承人信息 -->
+  <view class="desc-section" wx:if="{{product.inheritor_info}}">
+    <text class="section-title">🧑‍🎨 传承人信息</text>
+    <text class="desc-text">{{product.inheritor_info}}</text>
+  </view>
+
+  <!-- 多图 -->
+  <view class="gallery" wx:if="{{product.images.length > 1}}">
+    <text class="section-title">📷 更多图片</text>
+    <view class="gallery-list">
+      <image
+        wx:for="{{product.images}}"
+        wx:key="id"
+        src="{{item.image_url}}"
+        mode="aspectFill"
+        class="gallery-img"
+      />
+    </view>
+  </view>
+
+  <!-- 评价展示 -->
+  <view class="eval-section">
+    <view class="eval-title-row">
+      <text class="section-title">⭐ 商品评价</text>
+      <text wx:if="{{evalTotal > 0}}" class="eval-count-badge">({{evalTotal}}条)</text>
+    </view>
+    <view wx:if="{{evalTotal > 0}}">
+      <text class="eval-avg">平均 {{avgRating}} 分</text>
+      <view wx:for="{{evaluations}}" wx:key="id" class="eval-item">
+        <view class="eval-item-header">
+          <text>{{item.starDisplay}}</text>
+          <text class="eval-date">{{item.created_at}}</text>
+        </view>
+        <text class="eval-content" wx:if="{{item.content}}">{{item.content}}</text>
+        <view wx:if="{{item.merchant_reply}}" class="eval-reply">
+          <text class="reply-label">商家回复：</text>{{item.merchant_reply}}
+        </view>
+      </view>
+    </view>
+    <view wx:else class="no-eval">
+      <text>暂无评价，购买后可以评价</text>
+    </view>
+  </view>
+</view>

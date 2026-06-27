@@ -1,0 +1,60 @@
+<view class="container">
+  <!-- 已有申请状态 -->
+  <view wx:if="{{myApp}}" class="apply-status">
+    <view class="status-card">
+      <text class="status-icon">{{myApp.status === 0 ? '⏳' : myApp.status === 1 ? '✅' : '❌'}}</text>
+      <text class="status-title">{{myApp.status === 0 ? '审核中' : myApp.status === 1 ? '已通过' : '已驳回'}}</text>
+      <text class="status-desc">{{myApp.status === 0 ? '您的申请正在审核中，请耐心等待（1-3个工作日）' : myApp.status === 1 ? '恭喜！您的申请已通过审核' : '抱歉，您的申请未通过'}}</text>
+      <text wx:if="{{myApp.review_comment}}" class="status-comment">审核意见：{{myApp.review_comment}}</text>
+    </view>
+  </view>
+
+  <!-- 申请表单 -->
+  <view wx:else class="apply-form">
+    <view class="form-header">
+      <text class="form-title">🏪 商家入驻申请</text>
+      <text class="form-desc">填写以下信息，提交后1-3个工作日内审核</text>
+    </view>
+
+    <view class="form-group">
+      <text class="label">店铺名称 *</text>
+      <input class="input" placeholder="您的非遗手工商铺名称" value="{{form.shopName}}" bindinput="onFieldInput" data-field="shopName" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">业务模块 *</text>
+      <view class="module-select">
+        <view
+          wx:for="{{modules}}" wx:key="value"
+          class="module-option {{form.module === item.value ? 'active' : ''}}"
+          bindtap="onModuleChange"
+          data-value="{{item.value}}"
+        >{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="form-group">
+      <text class="label">业务类型 *</text>
+      <input class="input" placeholder="例：苗族银饰锻造" value="{{form.businessType}}" bindinput="onFieldInput" data-field="businessType" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">店铺介绍</text>
+      <textarea class="textarea" placeholder="介绍您的店铺、工艺特色、传承背景等" value="{{form.description}}" bindinput="onFieldInput" data-field="description" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">联系人 *</text>
+      <input class="input" placeholder="联系人姓名" value="{{form.contactName}}" bindinput="onFieldInput" data-field="contactName" />
+    </view>
+
+    <view class="form-group">
+      <text class="label">联系电话 *</text>
+      <input class="input" type="number" placeholder="手机号码" value="{{form.contactPhone}}" bindinput="onFieldInput" data-field="contactPhone" />
+    </view>
+
+    <button class="btn-submit" bindtap="onSubmit" loading="{{submitting}}" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+</view>

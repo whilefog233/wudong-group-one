@@ -1,0 +1,53 @@
+/* 全局样式 */
+page {
+  background: #E8F1FB;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #1A1A1A;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 通用容器 */
+.container {
+  padding: 16px;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.loading-text {
+  color: #8C8C8C;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+/* 空状态 */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.empty-icon {
+  font-size: 60px;
+  margin-bottom: 12px;
+}
+
+.empty-text {
+  color: #8C8C8C;
+  font-size: 14px;
+}
+
+.empty-hint {
+  color: #bbb;
+  font-size: 12px;
+  margin-top: 6px;
+}

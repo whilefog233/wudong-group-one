@@ -1,0 +1,33 @@
+<!-- 我的收藏 -->
+<view wx:if="{{loading}}" class="loading-container">
+  <text class="loading-text">加载中...</text>
+</view>
+
+<view wx:elif="{{list.length === 0}}" class="empty-container">
+  <text class="empty-icon">💝</text>
+  <text class="empty-text">还没有收藏任何商品</text>
+  <text class="empty-hint">去首页逛逛，发现非遗之美</text>
+</view>
+
+<view wx:else class="container">
+  <text class="result-count">共收藏 {{list.length}} 件非遗好物</text>
+  <view class="fav-list">
+    <navigator
+      wx:for="{{list}}"
+      wx:key="id"
+      url="/pages/detail/detail?id={{item.product_id}}"
+      class="fav-card"
+    >
+      <image
+        wx:if="{{item.product}}"
+        src="{{item.product.main_image}}"
+        mode="aspectFill"
+        class="fav-img"
+      />
+      <view class="fav-body">
+        <text class="fav-title" wx:if="{{item.product}}">{{item.product.name}}</text>
+        <text class="fav-title" wx:else>商品已下架</text>
+      </view>
+    </navigator>
+  </view>
+</view>

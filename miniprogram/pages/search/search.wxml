@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <input
+      class="search-input"
+      placeholder="搜索非遗商品..."
+      value="{{keyword}}"
+      bindinput="onInput"
+      bindconfirm="onSearchConfirm"
+      confirm-type="search"
+      focus
+    />
+    <text class="search-btn" bindtap="onSearchConfirm">搜索</text>
+  </view>
+
+  <!-- 搜索前：历史 + 热门 -->
+  <view wx:if="{{!searched}}">
+    <view wx:if="{{history.length > 0}}" class="search-section">
+      <view class="section-header">
+        <text class="section-title">🕐 搜索历史</text>
+        <text class="clear-btn" bindtap="onClearHistory">清空</text>
+      </view>
+      <view class="tag-cloud">
+        <text
+          wx:for="{{history}}" wx:key="*this"
+          class="tag"
+          bindtap="onTapKeyword"
+          data-keyword="{{item}}"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="search-section">
+      <text class="section-title">🔥 热门搜索</text>
+      <view class="tag-cloud">
+        <text
+          wx:for="{{hotSearches}}" wx:key="*this"
+          class="tag hot"
+          bindtap="onTapKeyword"
+          data-keyword="{{item}}"
+        >{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{searched}}">
+    <view wx:if="{{loading}}" class="loading-container">
+      <text class="loading-text">搜索中...</text>
+    </view>
+
+    <view wx:elif="{{products.length === 0}}" class="empty-container">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">未找到相关商品</text>
+      <text class="empty-hint">换个关键词试试</text>
+    </view>
+
+    <view wx:else class="search-results">
+      <text class="result-hint">找到 {{products.length}} 件商品</text>
+      <navigator
+        wx:for="{{products}}" wx:key="id"
+        url="/pages/detail/detail?id={{item.id}}"
+        class="product-row"
+      >
+        <image src="{{item.main_image || 'https://picsum.photos/seed/placeholder/200/150'}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <text class="product-desc">{{item.description || '暂无描述'}}</text>
+        </view>
+      </navigator>
+    </view>
+  </view>
+</view>

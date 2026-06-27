@@ -1,0 +1,39 @@
+<view class="container">
+  <!-- 用户头部 -->
+  <view class="mine-header">
+    <view wx:if="{{isLogin}}" class="user-info">
+      <image class="avatar" src="{{userInfo.avatar || 'https://picsum.photos/seed/avatar/120/120'}}" mode="aspectFill" />
+      <view class="user-text">
+        <text class="nickname">{{userInfo.nickname || '非遗爱好者'}}</text>
+        <text class="phone">{{userInfo.phone || ''}}</text>
+      </view>
+    </view>
+    <view wx:else class="login-entry" bindtap="onTapLogin">
+      <image class="avatar placeholder" src="https://picsum.photos/seed/default-avatar/120/120" mode="aspectFill" />
+      <view class="user-text">
+        <text class="nickname">点击登录</text>
+        <text class="phone">登录享受更多权益</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="mine-menu">
+    <view
+      wx:for="{{menuList}}"
+      wx:key="title"
+      class="menu-item"
+      bindtap="onTapMenu"
+      data-url="{{item.url}}"
+    >
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-title">{{item.title}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view wx:if="{{isLogin}}" class="logout-section">
+    <button class="btn-logout" bindtap="onLogout">退出登录</button>
+  </view>
+</view>
